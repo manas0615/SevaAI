@@ -9,7 +9,7 @@
 2. Extracts page text and structured tables (`page.find_tables()`).
 3. **OCR Fallback:** If a page yields `< 40` normalized characters and `OCR_ENABLED=true`, renders the page at 200 DPI and runs `pytesseract` with `OCR_LANGUAGES` (`eng+hin+mar`, falling back to `eng` if a language pack is missing, with a recorded warning).
 4. Strips repeated headers/footers across multi-page documents.
-5. **Token-Aware Chunking:** Splits text into `<= 160`-word chunks with `35`-word overlap so chunks fit within `all-MiniLM-L6-v2`'s 256-token window without silent truncation.
+5. **Bounded Chunking:** Splits text into `<= 160`-word chunks with `35`-word overlap and a `900`-character ceiling. *(Note: This uses word/character bounds rather than the embedding model's wordpiece tokenizer; model-specific 256-token budget verification for dense/non-ASCII text remains outstanding.)*
 
 ## 3. Storage Consistency & Recovery
 - Vectors are keyed by `doc_id` and `version`. Reprocessing or deleting a document calls `FaissVectorStore.delete_by_doc_id(doc_id)` before adding new vectors.

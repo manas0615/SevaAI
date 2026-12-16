@@ -3,12 +3,13 @@ from tests.conftest import make_digital_pdf
 from tests.test_auth import get_token
 
 
-def test_token_aware_chunking_bounds():
+def test_bounded_word_and_char_chunking():
     long_text = " ".join(["scholarship"] * 450)
     chunks = chunk_pages(doc_id="doc1", pages=[(1, long_text)], version=2)
     assert len(chunks) >= 3
     for c in chunks:
         assert len(c.text.split()) <= 200
+        assert len(c.text) <= 900
         assert c.chunk_id.startswith("doc1-v2-p1-c")
 
 

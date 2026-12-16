@@ -1,4 +1,6 @@
-# SevaAI — Final Test Report
+# SevaAI — Final Test Report *(Historical Snapshot)*
+
+> **Note:** This report captures the test snapshot from the prior implementation phase (13/13 tests). For the current authoritative test counts (15/15 backend tests, 70/70 Playwright viewport checks, real E2E, and Gitleaks scans), see [SEVAAI_FINAL_HARDENING_AND_VALIDATION_REPORT.md](SEVAAI_FINAL_HARDENING_AND_VALIDATION_REPORT.md).
 
 **Date:** 2026-12-16  
 **Test Environment:** `sevaai/backend/.venv` (Python 3.11.9, pytest 8.3.5, Tesseract v5.4.0.20240606).

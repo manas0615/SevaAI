@@ -155,14 +155,26 @@ def pdf_to_page_texts(pdf_path: Path) -> list[tuple[int, str]]:
 def chunk_pages(
     doc_id: str,
     pages: list[tuple[int, str]],
-    chunk_size_tokens: int | None = None,
-    chunk_overlap_tokens: int | None = None,
+    chunk_size_words: int | None = None,
+    chunk_overlap_words: int | None = None,
+    max_chars: int = 900,
     version: int = 1,
 ) -> list[DocumentChunk]:
+    """Split extracted pages into word- and character-bounded chunks.
+
+    Note: Uses whitespace word counts and a character ceiling rather than the
+    embedding model's wordpiece tokenizer; model-specific token-budget verification
+    for dense/non-ASCII text remains outstanding.
+    """
     settings = get_settings()
-    # Keep word-based chunks <= 160 words (~210 wordpiece tokens) so 256-token models do not truncate.
-    max_words = max(40, min(chunk_size_tokens or settings.chunk_size_words, 200))
-    overlap_words = max(0, min(chunk_overlap_tokens if chunk_overlap_tokens is not None else settings.chunk_overlap_words, max_words // 2))
+    max_words = max(40, min(chunk_size_words or settings.chunk_size_words, 200))
+    overlap_words = max(
+        0,
+        min(
+            chunk_overlap_words if chunk_overlap_words is not None else settings.chunk_overlap_words,
+            max_words // 2,
+        ),
+    )
 
     chunks: list[DocumentChunk] = []
     for page_number, text in pages:
@@ -176,8 +188,7 @@ def chunk_pages(
         while start < len(words):
             end = min(start + max_words, len(words))
             chunk_text = " ".join(words[start:end])
-            # Enforce character ceiling (~900 chars) so dense/multilingual text stays within 256-token limits
-            while len(chunk_text) > 900 and end > start + 1:
+            while len(chunk_text) > max_chars and end > start + 1:
                 end -= 1
                 chunk_text = " ".join(words[start:end])
             if chunk_text:

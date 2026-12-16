@@ -1,0 +1,3 @@
+# Verified test-fixture / CI placeholder strings in initial commit a1e18d8 (not real secrets)
+a1e18d8f2e65823a0cc18eced7ed52f326323b89:.github/workflows/ci.yml:generic-api-key:35
+a1e18d8f2e65823a0cc18eced7ed52f326323b89:sevaai/backend/tests/conftest.py:generic-api-key:115

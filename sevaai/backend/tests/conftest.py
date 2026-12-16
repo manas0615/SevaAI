@@ -112,7 +112,7 @@ def test_env(tmp_path: Path, monkeypatch):
     db_path = tmp_path / "test.db"
 
     monkeypatch.setenv("ENVIRONMENT", "test")
-    monkeypatch.setenv("SECRET_KEY", "test-secret-key-with-at-least-32-characters")
+    monkeypatch.setenv("SECRET_KEY", "test-secret-key-with-at-least-32-characters")  # gitleaks:allow
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db_path}")
     monkeypatch.setenv("PDF_DATA_DIR", str(pdf_dir))
     monkeypatch.setenv("VECTOR_STORE_DIR", str(vec_dir))

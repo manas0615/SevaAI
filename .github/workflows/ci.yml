@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main, master]
 
+permissions:
+  contents: read
+
 jobs:
   backend-tests:
     runs-on: ubuntu-latest
@@ -14,10 +17,10 @@ jobs:
         working-directory: sevaai/backend
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -27,13 +30,15 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
+          python -m pip install -r requirements-dev.txt
 
-      - name: Run Alembic migrations & pytest
+      - name: Run syntax check, Alembic migrations & pytest
         env:
           ENVIRONMENT: test
-          SECRET_KEY: ci-test-secret-key-at-least-32-characters-long
+          SECRET_KEY: ci-test-secret-key-at-least-32-characters-long # gitleaks:allow
           DATABASE_URL: sqlite:///./ci_test.db
+          PYTHONPATH: ${{ github.workspace }}/sevaai/backend
         run: |
-          alembic upgrade head
-          pytest -v
+          python -m compileall -q app
+          python -m alembic upgrade head
+          python -m pytest -v

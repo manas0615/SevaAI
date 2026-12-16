@@ -1,4 +1,6 @@
-# SevaAI — Final Release Readiness Report
+# SevaAI — Final Release Readiness Report *(Historical Snapshot)*
+
+> **Note:** This snapshot predates the root MIT `LICENSE` creation and the hardening/Gitleaks campaign. For the current authoritative status, see [SEVAAI_FINAL_HARDENING_AND_VALIDATION_REPORT.md](SEVAAI_FINAL_HARDENING_AND_VALIDATION_REPORT.md).
 
 **Date:** 2026-12-16  
 **Final Verdict:** **CONDITIONALLY READY** (not `RELEASE READY` until external owner actions and Docker/PostgreSQL live-runtime checks are completed).

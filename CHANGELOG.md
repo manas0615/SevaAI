@@ -27,3 +27,9 @@
 - Updated default model configuration to `gemini-4-hydrogen` with `GEMINI_THINKING_LEVEL=medium` via `ThinkingConfig` and `HttpOptions(timeout>=10000ms)` in `GeminiService`.
 - Excluded unverified bundled sample PDFs (`sevaai/backend/data/pdfs/*.pdf`) and sample FAISS indexes from Git tracking via `.gitignore` while preserving local files.
 - Added close-out reports for model integration, bundled PDF licensing, source-code license decision, and public repository preparation.
+
+### Public Repository Hardening & CI Repair
+- Fixed GitHub Actions CI `ModuleNotFoundError: No module named 'app'` by switching to `python -m alembic upgrade head`, `python -m pytest -v`, explicit `PYTHONPATH`, and `actions/checkout@v7` + `actions/setup-python@v7`.
+- Added `.github/workflows/gitleaks.yml` (`gitleaks/gitleaks-action@v3`) and `.gitleaksignore` for 2 verified test-fixture placeholders after running full-history Gitleaks `v8.24.2` scans.
+- Renamed `chunk_pages()` parameters (`chunk_size_words`, `chunk_overlap_words`, `max_chars=900`) and updated docs to accurately describe word/character-bounded chunking.
+- Expanded bundled PDF rights review (`SEVAAI_BUNDLED_DOCUMENT_LICENSING_REVIEW.md`) and added `SEVAAI_GITLEAKS_AUDIT_REPORT.md` and `SEVAAI_FINAL_HARDENING_AND_VALIDATION_REPORT.md`.

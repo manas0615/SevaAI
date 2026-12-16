@@ -5,7 +5,7 @@ flowchart LR
     D --> E["PyMuPDF Extraction\n+ Table & Header/Footer Strip"]
     E --> F{"Low-text\npage?"}
     F -->|Yes| G["Tesseract OCR Fallback\n(eng+hin+mar)"]
-    F -->|No| H["Token-Safe Chunking\n(<=160 words, <=900 chars)"]
+    F -->|No| H["Word & Char Bounded Chunking\n(<=160 words, <=900 chars)"]
     G --> H
     H --> I["Generate 384-dim\nEmbeddings"]
     I --> J["Update Shared FAISS Index\n& Mark Document indexed"]

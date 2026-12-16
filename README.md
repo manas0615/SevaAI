@@ -24,7 +24,7 @@ SevaAI addresses this by letting authorized administrators build a verified PDF 
 
 - **Authentication & RBAC:** Email/password registration and login (`bcrypt`, HS256 JWT), logout, current-user profile, and `admin` role enforcement (`require_admin`) with CLI admin bootstrapping.
 - **Controlled Document Ingestion:** Admin-only PDF upload (20 MB limit, MIME and `%PDF-` magic-byte checks, SHA-256 deduplication) and SSRF-protected official URL import (`.gov.in` / `.nic.in` allowlist, private/loopback/link-local IP blocking, redirect validation).
-- **PDF Extraction, OCR & Chunking:** Page-by-page PyMuPDF (`fitz`) extraction, table extraction, repeated header/footer stripping, Tesseract OCR fallback for scanned pages, and token-safe chunking (`<= 160` words, `<= 900` chars).
+- **PDF Extraction, OCR & Chunking:** Page-by-page PyMuPDF (`fitz`) extraction, table extraction, repeated header/footer stripping, Tesseract OCR fallback for scanned pages, and word/character-bounded chunking (`<= 160` words, `<= 900` chars; model-specific 256-token budget verification outstanding).
 - **Vector Retrieval & Lifecycle:** Thread-safe shared `FaissVectorStore` (`IndexFlatIP` + `metadata.json`) supporting incremental indexing, metadata filtering, reprocessing with version bumps, and vector cleanup on deletion.
 - **Grounded RAG & 4-Level AI Fallback:** `gemini-4-hydrogen` primary generation with `<untrusted_document_context>` prompt-injection boundaries, retrieved `chunk_id` citation verification, optional OpenAI-compatible secondary provider, **extractive document fallback**, and safe unavailable fallback.
 - **Health & Readiness Separation:** `/health` reports process liveness; `/health/ready` reports database, vector store, and AI provider status independently.
