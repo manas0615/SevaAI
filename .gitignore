@@ -1,0 +1,45 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# Logs and runtime files
+*.log
+logs/
+tmp/
+temp/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Unverified bundled sample PDFs and generated vector indexes (preserve locally, exclude from public Git)
+sevaai/backend/data/pdfs/*.pdf
+sevaai/backend/vector_store/faiss_index/*.faiss
+sevaai/backend/vector_store/faiss_index/metadata.json

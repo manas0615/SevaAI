@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Document Library — SevaAI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <a href="index.html" class="brand-block">
+        <div class="emblem-circle" aria-hidden="true">⚖</div>
+        <div>
+          <div class="brand-title">SevaAI</div>
+          <div class="brand-subtitle">Grounded Government Document Assistant</div>
+        </div>
+      </a>
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="topRightActions"
+      >
+        ☰
+      </button>
+      <div class="top-right-actions" id="topRightActions">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Assistant</a>
+          <a href="documents.html" class="nav-link active">Document Library</a>
+          <a href="dashboard.html" class="nav-link auth-only" hidden>Dashboard</a>
+          <a href="admin.html" class="nav-link admin-only" hidden>Admin</a>
+        </nav>
+        <div class="auth-links" id="authHeader">
+          <a href="login.html" class="auth-link">Login</a>
+          <a href="register.html" class="auth-link primary-auth">Register</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero">
+        <h1>Official Document Library</h1>
+        <p class="hero-text">
+          Browse verified government schemes, notifications, and guidelines currently indexed in SevaAI.
+        </p>
+      </section>
+
+      <section class="card">
+        <div class="search-input-row">
+          <label for="docSearchInput" class="sr-only">Search documents</label>
+          <input id="docSearchInput" type="text" placeholder="Search by title, scheme, authority, or department..." />
+          <select id="docCategoryFilter" aria-label="Filter by category" class="select-input">
+            <option value="">All Categories</option>
+            <option value="scholarship">Scholarship</option>
+            <option value="health">Health</option>
+            <option value="food_security">Food Security</option>
+            <option value="pension">Pension</option>
+          </select>
+          <button id="docSearchBtn" type="button" class="primary-button">Filter</button>
+        </div>
+
+        <div id="docLibStatus" class="status-banner" role="status" hidden></div>
+        <div id="docLibraryGrid" class="doc-grid"></div>
+      </section>
+
+      <section id="docDetailPanel" class="card" hidden>
+        <div class="panel-header">
+          <h2 id="detailDocTitle">Document Details</h2>
+          <button id="closeDocDetail" type="button" class="pill-button secondary">Close</button>
+        </div>
+        <dl id="detailDocMeta" class="meta-grid"></dl>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>SevaAI GovTech RAG Platform</span>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>User Dashboard — SevaAI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <a href="index.html" class="brand-block">
+        <div class="emblem-circle" aria-hidden="true">⚖</div>
+        <div>
+          <div class="brand-title">SevaAI</div>
+          <div class="brand-subtitle">Grounded Government Document Assistant</div>
+        </div>
+      </a>
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="topRightActions"
+      >
+        ☰
+      </button>
+      <div class="top-right-actions" id="topRightActions">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Assistant</a>
+          <a href="documents.html" class="nav-link">Document Library</a>
+          <a href="dashboard.html" class="nav-link active auth-only" hidden>Dashboard</a>
+          <a href="admin.html" class="nav-link admin-only" hidden>Admin</a>
+        </nav>
+        <div class="auth-links" id="authHeader"></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero">
+        <h1>Citizen Dashboard</h1>
+        <p class="hero-text" id="dashboardWelcome">Loading account details...</p>
+      </section>
+
+      <div id="dashboardStatus" class="status-banner" role="status" hidden></div>
+
+      <section class="answer-grid">
+        <article class="card">
+          <h2>Account Profile</h2>
+          <dl class="meta-grid" id="profileMeta"></dl>
+        </article>
+        <article class="card">
+          <h2>Quick Actions</h2>
+          <div class="action-stack">
+            <a href="index.html" class="primary-button text-center">Ask AI Assistant</a>
+            <a href="documents.html" class="pill-button secondary text-center">Browse Document Library</a>
+            <a href="admin.html" id="dashAdminLink" class="pill-button text-center" hidden>Open Admin Console</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>SevaAI GovTech RAG Platform</span>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Admin Document Management — SevaAI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <a href="index.html" class="brand-block">
+        <div class="emblem-circle" aria-hidden="true">⚖</div>
+        <div>
+          <div class="brand-title">SevaAI</div>
+          <div class="brand-subtitle">Admin Document &amp; Ingestion Console</div>
+        </div>
+      </a>
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="topRightActions"
+      >
+        ☰
+      </button>
+      <div class="top-right-actions" id="topRightActions">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Assistant</a>
+          <a href="documents.html" class="nav-link">Document Library</a>
+          <a href="dashboard.html" class="nav-link auth-only" hidden>Dashboard</a>
+          <a href="admin.html" class="nav-link active admin-only" hidden>Admin</a>
+        </nav>
+        <div class="auth-links" id="authHeader"></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero">
+        <h1>Government Document Ingestion &amp; Lifecycle</h1>
+        <p class="hero-text">
+          Upload official PDFs or import from approved government domains, monitor indexing jobs, reprocess versions, or remove outdated documents.
+        </p>
+      </section>
+
+      <div id="adminGuardBanner" class="status-banner" role="alert" hidden></div>
+
+      <div id="adminWorkspace" hidden>
+        <section class="answer-grid">
+          <article class="card">
+            <h2>Upload Official PDF</h2>
+            <form id="uploadForm" class="stack-form">
+              <label class="auth-field">
+                <span>PDF File (max 20 MB) *</span>
+                <input type="file" id="uploadFile" accept="application/pdf,.pdf" required />
+              </label>
+              <label class="auth-field">
+                <span>Document Title *</span>
+                <input type="text" id="uploadTitle" required maxlength="512" placeholder="e.g., Post-Matric Scholarship Guidelines 2026" />
+              </label>
+              <div class="form-row-2">
+                <label class="auth-field">
+                  <span>Issuing Authority</span>
+                  <input type="text" id="uploadAuthority" maxlength="255" placeholder="Ministry of Social Justice" />
+                </label>
+                <label class="auth-field">
+                  <span>Department</span>
+                  <input type="text" id="uploadDepartment" maxlength="255" placeholder="Dept. of Social Justice" />
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label class="auth-field">
+                  <span>Scheme Name</span>
+                  <input type="text" id="uploadScheme" maxlength="255" />
+                </label>
+                <label class="auth-field">
+                  <span>Jurisdiction</span>
+                  <input type="text" id="uploadJurisdiction" maxlength="128" placeholder="Central / State" />
+                </label>
+              </div>
+              <div class="form-row-2">
+                <label class="auth-field">
+                  <span>Category</span>
+                  <select id="uploadCategory">
+                    <option value="">Unspecified</option>
+                    <option value="scholarship">Scholarship</option>
+                    <option value="health">Health</option>
+                    <option value="food_security">Food Security</option>
+                    <option value="pension">Pension</option>
+                  </select>
+                </label>
+                <label class="auth-field">
+                  <span>Language</span>
+                  <select id="uploadLanguage">
+                    <option value="en">English (en)</option>
+                    <option value="hi">Hindi (hi)</option>
+                    <option value="mr">Marathi (mr)</option>
+                  </select>
+                </label>
+              </div>
+              <label class="auth-field">
+                <span>Official Source URL</span>
+                <input type="url" id="uploadSourceUrl" maxlength="1024" placeholder="https://scholarships.gov.in/..." />
+              </label>
+              <div class="form-row-2">
+                <label class="auth-field">
+                  <span>Document Identifier</span>
+                  <input type="text" id="uploadDocId" maxlength="255" placeholder="G.O. No. 123/2026" />
+                </label>
+                <label class="auth-field">
+                  <span>Publication Date</span>
+                  <input type="date" id="uploadPubDate" />
+                </label>
+              </div>
+              <button type="submit" id="uploadSubmit" class="primary-button">Upload &amp; Index</button>
+            </form>
+            <div id="uploadStatus" class="status-banner" role="status" hidden></div>
+          </article>
+
+          <article class="card">
+            <h2>Import from Approved Official URL</h2>
+            <p class="search-help">
+              Restricted to approved government domains (<code>.gov.in</code>, <code>.nic.in</code>) with SSRF and PDF validation.
+            </p>
+            <form id="urlIngestForm" class="stack-form">
+              <label class="auth-field">
+                <span>Official PDF URL *</span>
+                <input type="url" id="urlInput" required maxlength="1024" placeholder="https://example.gov.in/scheme.pdf" />
+              </label>
+              <label class="auth-field">
+                <span>Document Title *</span>
+                <input type="text" id="urlTitle" required maxlength="512" />
+              </label>
+              <div class="form-row-2">
+                <label class="auth-field">
+                  <span>Issuing Authority</span>
+                  <input type="text" id="urlAuthority" maxlength="255" />
+                </label>
+                <label class="auth-field">
+                  <span>Category</span>
+                  <select id="urlCategory">
+                    <option value="">Unspecified</option>
+                    <option value="scholarship">Scholarship</option>
+                    <option value="health">Health</option>
+                    <option value="food_security">Food Security</option>
+                    <option value="pension">Pension</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit" id="urlSubmit" class="primary-button">Import &amp; Index</button>
+            </form>
+            <div id="urlStatus" class="status-banner" role="status" hidden></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="panel-header">
+            <h2>Managed Documents &amp; Processing Status</h2>
+            <button id="refreshAdminDocs" type="button" class="pill-button secondary">Refresh Status</button>
+          </div>
+          <div id="adminDocsStatus" class="status-banner" role="status" hidden></div>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Version</th>
+                  <th>Status</th>
+                  <th>Pages / Chunks</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminDocsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>SevaAI GovTech RAG Platform</span>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

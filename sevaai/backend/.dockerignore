@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite*
+.env
+.pytest_cache/
+tests/
+data/
+vector_store/

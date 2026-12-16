@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Create Account — SevaAI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <a href="index.html" class="brand-block">
+        <div class="emblem-circle" aria-hidden="true">⚖</div>
+        <div>
+          <div class="brand-title">SevaAI</div>
+          <div class="brand-subtitle">Grounded Government Document Assistant</div>
+        </div>
+      </a>
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="topRightActions"
+      >
+        ☰
+      </button>
+      <div class="top-right-actions" id="topRightActions">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Assistant</a>
+          <a href="documents.html" class="nav-link">Document Library</a>
+          <a href="login.html" class="nav-link">Login</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="auth-shell">
+      <section class="auth-card" aria-labelledby="registerHeading">
+        <div class="auth-card-header">
+          <div class="auth-badge" aria-hidden="true">⚖</div>
+          <h1 id="registerHeading">Create your account</h1>
+          <p class="auth-subtitle">Get grounded answers from official government schemes and circulars.</p>
+        </div>
+
+        <div id="authStatus" class="status-banner" role="alert" aria-live="polite" hidden></div>
+
+        <form class="auth-form" id="registerForm" novalidate>
+          <div class="auth-field">
+            <label for="regFullName">Full name <span class="optional-tag">(optional)</span></label>
+            <input
+              type="text"
+              id="regFullName"
+              autocomplete="name"
+              maxlength="255"
+              placeholder="Aarav Sharma"
+            />
+          </div>
+
+          <div class="auth-field">
+            <label for="regEmail">Email address</label>
+            <input
+              type="email"
+              id="regEmail"
+              autocomplete="email"
+              required
+              placeholder="citizen@example.com"
+            />
+            <span class="field-error" id="regEmailError" hidden></span>
+          </div>
+
+          <div class="auth-field">
+            <label for="regPassword">Password</label>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="regPassword"
+                autocomplete="new-password"
+                minlength="8"
+                required
+                placeholder="At least 8 characters"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-toggle-password="regPassword"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+            <span class="field-error" id="regPasswordError" hidden></span>
+          </div>
+
+          <button type="submit" id="registerSubmit" class="primary-button auth-submit-btn">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-divider">
+          <span>Already registered?</span>
+        </div>
+
+        <a href="login.html" class="secondary-auth-btn">Sign in instead</a>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Scheme Assistant — SevaAI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <a href="index.html" class="brand-block">
+        <div class="emblem-circle" aria-hidden="true">⚖</div>
+        <div>
+          <div class="brand-title">SevaAI</div>
+          <div class="brand-subtitle">Grounded Government Document Assistant</div>
+        </div>
+      </a>
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="topRightActions"
+      >
+        ☰
+      </button>
+      <div class="top-right-actions" id="topRightActions">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link">Assistant</a>
+          <a href="documents.html" class="nav-link">Document Library</a>
+          <a href="dashboard.html" class="nav-link auth-only" hidden>Dashboard</a>
+          <a href="admin.html" class="nav-link admin-only" hidden>Admin</a>
+        </nav>
+        <div class="auth-links" id="authHeader">
+          <a href="login.html" class="auth-link">Login</a>
+          <a href="register.html" class="auth-link primary-auth">Register</a>
+        </div>
+        <label class="language-switch">
+          <span class="language-label">Language</span>
+          <select id="languageSelect" aria-label="Response language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="details-shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> › <span id="breadcrumbCategory">All Schemes</span>
+      </nav>
+
+      <section class="scheme-header-card">
+        <h1 id="detailsTitle">Scheme Information</h1>
+        <p id="detailsTagline" class="scheme-tagline">
+          Ask about eligibility, required documents, and application steps for this category.
+        </p>
+      </section>
+
+      <section class="question-bar">
+        <label for="questionInput" class="question-label">Question</label>
+        <input
+          id="questionInput"
+          class="question-input"
+          type="text"
+          placeholder="Ask about eligibility, benefits, or how to apply..."
+        />
+        <button class="pill-button" type="button" id="askButton">Submit</button>
+        <button class="pill-button secondary" type="button" id="clearButton">Clear</button>
+      </section>
+
+      <div id="askStatus" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <section id="detailsResults">
+        <div class="tabs" role="tablist">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="eligibility">Eligibility</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="documents">Required Documents</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="apply">How to Apply</button>
+        </div>
+
+        <div class="tab-content">
+          <div id="overviewTab" class="tab-pane">
+            <h2 class="tab-section-title">Scheme Overview</h2>
+            <p id="overviewText" class="answer-text">Submit a question above to retrieve grounded scheme details.</p>
+          </div>
+
+          <div id="eligibilityTab" class="tab-pane" hidden>
+            <h2 class="tab-section-title">Eligibility Criteria</h2>
+            <ul class="tab-section-list" id="eligibilityList"></ul>
+          </div>
+
+          <div id="documentsTab" class="tab-pane" hidden>
+            <h2 class="tab-section-title">Required Documents</h2>
+            <ul class="tab-section-list" id="documentsList"></ul>
+          </div>
+
+          <div id="applyTab" class="tab-pane" hidden>
+            <h2 class="tab-section-title">How to Apply</h2>
+            <ol class="tab-section-list" id="applyList"></ol>
+          </div>
+        </div>
+
+        <section class="citations-section" id="detailsCitationsSection" hidden>
+          <h3>Verified Sources &amp; Page Citations</h3>
+          <div id="citationsList" class="citations-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>SevaAI GovTech RAG Platform</span>
+      <span class="footer-divider">•</span>
+      <span>Verify final eligibility on official government portals</span>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

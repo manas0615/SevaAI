@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SevaAI — GovTech Document Intelligence</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <a href="index.html" class="brand-block">
+        <div class="emblem-circle" aria-hidden="true">⚖</div>
+        <div>
+          <div class="brand-title">SevaAI</div>
+          <div class="brand-subtitle">Grounded Government Document Assistant</div>
+        </div>
+      </a>
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        class="mobile-menu-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="topRightActions"
+      >
+        ☰
+      </button>
+      <div class="top-right-actions" id="topRightActions">
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="index.html" class="nav-link active">Assistant</a>
+          <a href="documents.html" class="nav-link">Document Library</a>
+          <a href="dashboard.html" class="nav-link auth-only" hidden>Dashboard</a>
+          <a href="admin.html" class="nav-link admin-only" hidden>Admin</a>
+        </nav>
+        <div class="auth-links" id="authHeader">
+          <a href="login.html" class="auth-link">Login</a>
+          <a href="register.html" class="auth-link primary-auth">Register</a>
+        </div>
+        <label class="language-switch">
+          <span class="language-label">Language</span>
+          <select id="languageSelect" aria-label="Response language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="mr">मराठी (Marathi)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="hero">
+        <h1>Access Official Government Schemes with Verified Citations</h1>
+        <p class="hero-text">
+          Ask questions about scholarships, healthcare, food security, and public policies.
+          Every answer is retrieved strictly from indexed official documents with page-level provenance.
+        </p>
+        <div class="hero-badges">
+          <span class="badge">Strict Grounded RAG</span>
+          <span class="badge badge-outline">Source-Verified · Page Citations · Multi-Language</span>
+        </div>
+      </section>
+
+      <section class="search-panel card">
+        <h2>Ask SevaAI</h2>
+        <div class="search-controls">
+          <div class="search-input-row">
+            <label for="questionInput" class="sr-only">Ask a question about a government scheme</label>
+            <input
+              id="questionInput"
+              type="text"
+              placeholder="e.g., Who is eligible for the post-matric scholarship?"
+            />
+            <select id="categoryFilter" aria-label="Filter by category" class="select-input">
+              <option value="">All Categories</option>
+              <option value="scholarship">Scholarship</option>
+              <option value="health">Health</option>
+              <option value="food_security">Food Security</option>
+              <option value="pension">Pension</option>
+            </select>
+            <button id="askButton" type="button" class="primary-button">Ask SevaAI</button>
+          </div>
+          <p class="search-help">
+            Requires sign-in. Answers are grounded solely in official indexed PDFs.
+          </p>
+        </div>
+
+        <div id="askStatus" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+        <div id="answerContainer" class="answer-container" hidden>
+          <div id="answerModeBadge" class="answer-mode-badge" hidden></div>
+          <div class="answer-grid">
+            <article class="answer-card">
+              <h3>Overview</h3>
+              <p id="ansOverview" class="answer-text"></p>
+            </article>
+            <article class="answer-card">
+              <h3>Eligibility</h3>
+              <p id="ansEligibility" class="answer-text"></p>
+            </article>
+            <article class="answer-card">
+              <h3>Required Documents</h3>
+              <ul id="ansDocuments" class="answer-list"></ul>
+            </article>
+            <article class="answer-card">
+              <h3>Application / Next Steps</h3>
+              <ul id="ansNextSteps" class="answer-list"></ul>
+            </article>
+          </div>
+
+          <section class="citations-section">
+            <h3>Verified Sources &amp; Page Citations</h3>
+            <div id="citationsList" class="citations-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="quick-categories">
+        <h2>Explore by Category</h2>
+        <div class="category-grid">
+          <a class="category-card scholarship" href="scheme-details.html?category=scholarship">
+            <h3>Scholarship</h3>
+            <p>Support for students, tuition fees, and fellowships.</p>
+            <span class="category-cta">Open Scholarship Assistant →</span>
+          </a>
+          <a class="category-card health" href="scheme-details.html?category=health">
+            <h3>Health</h3>
+            <p>Insurance coverage, hospitalisation, and wellness benefits.</p>
+            <span class="category-cta">Open Health Assistant →</span>
+          </a>
+          <a class="category-card pension" href="scheme-details.html?category=food_security">
+            <h3>Food Security &amp; Welfare</h3>
+            <p>Ration entitlements, NFSA provisions, and citizen support.</p>
+            <span class="category-cta">Open Welfare Assistant →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>SevaAI GovTech RAG Platform</span>
+      <span class="footer-divider">•</span>
+      <span>Verify final eligibility on official government portals</span>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
