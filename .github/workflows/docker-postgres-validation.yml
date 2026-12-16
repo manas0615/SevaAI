@@ -23,8 +23,8 @@ jobs:
           DOCKER_TEST_SECRET: ci-docker-secret-key-at-least-32-characters # gitleaks:allow
         run: |
           mkdir -p /tmp/sevaai-data/pdfs /tmp/sevaai-data/faiss_index
-          sudo chown -R 10001:10001 /tmp/sevaai-data
           chmod -R 755 /tmp/sevaai-data
+          sudo chown -R 10001:10001 /tmp/sevaai-data
           docker run -d --name sevaai-ci \
             -p 18000:8000 \
             -v /tmp/sevaai-data:/var/data/sevaai \
