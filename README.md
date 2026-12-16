@@ -177,12 +177,12 @@ SevaAI implements a four-level fallback hierarchy in [`pipeline.py`](sevaai/back
 ## Limitations and Verification Status
 
 - **MVP Status:** SevaAI is an early-release MVP and has **no** live production deployment.
-- **GitHub-Hosted Linux CI Verification (commit `dee7600`):**
+- **GitHub-Hosted Linux CI Verification (baseline `3592b07`):**
   - **SevaAI CI (`pytest` + Alembic SQLite + `compileall`):** **PASS**
-  - **SevaAI Secret Scan (Gitleaks full history):** **PASS**
   - **GitHub-hosted Docker verification (non-root `UID 10001`, CPU-only PyTorch, `/health`, `/health/ready`):** **PASS**
   - **GitHub-hosted PostgreSQL verification (`postgres:16-alpine` + Alembic + `postgres_integration_smoke.py`):** **PASS**
   - **CPU embedding smoke test (`all-MiniLM-L6-v2` 384-dim + FAISS reload inside Linux Docker):** **PASS**
+  - **Secret Scan:** Previous `gitleaks-action` run passed on `3592b07` but scanned only 1 commit (`--log-opts=-1`). Updated `.github/workflows/gitleaks.yml` to run pinned `gitleaks v8.24.2` with `--log-opts="--all"`; full-history scan is **PASS locally** (all commits scanned, 0 leaks) and **pending GitHub-hosted re-run** on push.
 - **Not Yet Verified:**
   - **Live Gemini RAG:** **NOT VERIFIED** (basic `gemini-4-hydrogen` text generation succeeded locally in 2673 ms, while structured RAG hit a transient `503` and exercised Level 3 fallback; `gemini-4-neon` was blocked by `429` quota).
   - **Actual Render deployment & Render persistent disk permissions:** **NOT VERIFIED** (configured in `render.yaml`, not yet deployed).
