@@ -8,6 +8,7 @@ Welcome to the SevaAI documentation, organized following the [Diátaxis](https:/
 ## How-to Guides
 - [Government Document Ingestion & OCR Guide](../sevaai/docs/INGESTION_AND_OCR_GUIDE.md) — Upload PDFs, import allowlisted `.gov.in` / `.nic.in` URLs, configure Tesseract OCR, and set up a clean-install corpus.
 - [Testing & Troubleshooting Guide](../sevaai/docs/TESTING_AND_TROUBLESHOOTING.md) — Run `pytest`, Playwright browser checks, and resolve common Windows/Linux issues.
+- [Live Gemini 4 Hydrogen Verification Guide](../sevaai/docs/LIVE_GEMINI_VERIFICATION_GUIDE.md) — Owner manual verification checklist for live RAG, citations, and extractive fallback.
 - [Deployment Guide (Render + Vercel + PostgreSQL)](../sevaai/docs/DEPLOYMENT_GUIDE.md) — Configure Render Blueprint (`render.yaml`), Persistent Disk, and Vercel static hosting *(reference configuration; not yet deployed)*.
 - [Demo Video Script & Recording Checklist](DEMO_SCRIPT.md) — Step-by-step 3-minute walkthrough plan.
 

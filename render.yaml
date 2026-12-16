@@ -30,7 +30,9 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: models/gemini-2.5-flash
+        value: gemini-4-hydrogen
+      - key: GEMINI_THINKING_LEVEL
+        value: medium
 
 databases:
   - name: sevaai-db

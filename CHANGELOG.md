@@ -33,3 +33,9 @@
 - Added `.github/workflows/gitleaks.yml` (`gitleaks/gitleaks-action@v3`) and `.gitleaksignore` for 2 verified test-fixture placeholders after running full-history Gitleaks `v8.24.2` scans.
 - Renamed `chunk_pages()` parameters (`chunk_size_words`, `chunk_overlap_words`, `max_chars=900`) and updated docs to accurately describe word/character-bounded chunking.
 - Expanded bundled PDF rights review (`SEVAAI_BUNDLED_DOCUMENT_LICENSING_REVIEW.md`) and added `SEVAAI_GITLEAKS_AUDIT_REPORT.md` and `SEVAAI_FINAL_HARDENING_AND_VALIDATION_REPORT.md`.
+
+### Runtime Validation & Deployment Readiness
+- Fixed `render.yaml` `GEMINI_MODEL` drift (`gemini-4-hydrogen` + `GEMINI_THINKING_LEVEL=medium`) and added `test_deployment_model_config_consistency` (16/16 `pytest` passing).
+- Hardened `sevaai/backend/Dockerfile` with non-root user `sevaai` (`UID 10001`), CPU-only `torch==2.6.0`, and `exec uvicorn` for graceful shutdown.
+- Added `.github/workflows/docker-postgres-validation.yml`, `tests/runtime_embedding_smoke.py`, and `tests/postgres_integration_smoke.py`.
+- Added reproducible Vercel build-time config (`sevaai/frontend/generate-config.mjs` + `vercel.json`) and `sevaai/docs/LIVE_GEMINI_VERIFICATION_GUIDE.md`.

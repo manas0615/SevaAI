@@ -31,3 +31,21 @@ def test_security_headers_and_cors(test_env):
     # Disallowed origin must not get wildcard
     bad_origin = client.get("/health", headers={"Origin": "https://untrusted.example.com"})
     assert bad_origin.headers.get("access-control-allow-origin") != "*"
+
+
+def test_deployment_model_config_consistency():
+    import pathlib
+    import re
+
+    settings_default = Settings.model_fields["gemini_model"].default
+    repo_root = pathlib.Path(__file__).resolve().parents[3]
+
+    render_text = (repo_root / "render.yaml").read_text(encoding="utf-8")
+    m_render = re.search(r"key:\s*GEMINI_MODEL\s*\n\s*value:\s*(\S+)", render_text)
+    assert m_render, "GEMINI_MODEL missing from render.yaml"
+    assert m_render.group(1) == settings_default
+
+    env_ex_text = (repo_root / "sevaai" / "backend" / ".env.example").read_text(encoding="utf-8")
+    m_env = re.search(r"^GEMINI_MODEL=(\S+)$", env_ex_text, re.MULTILINE)
+    assert m_env, "GEMINI_MODEL missing from .env.example"
+    assert m_env.group(1) == settings_default
