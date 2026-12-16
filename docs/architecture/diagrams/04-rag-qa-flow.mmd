@@ -1,0 +1,14 @@
+flowchart TB
+    Q["User Question\n(POST /api/v1/ask)"] --> R["Auth, Rate Limit\n& Language Detection"]
+    R --> E["Query Embedding\n& FAISS Top-K Search"]
+    E --> C{"Retrieved chunks\n>= MIN_CONTEXT_CHUNKS?"}
+    C -->|No| L4["Level 4: Safe Fallback\n(insufficient_context / unavailable)"]
+    C -->|Yes| L1["Level 1: Gemini 4 Hydrogen\n(with untrusted context delimiters)"]
+    L1 -->|Success| V["Validate Cited chunk_ids\n& Grounding Ratio"]
+    L1 -->|Failure| L2{"Secondary AI\nconfigured?"}
+    L2 -->|Yes| L2Call["Level 2: Secondary Provider\n(provider_status=degraded)"]
+    L2Call -->|Success| V
+    L2Call -->|Failure| L3["Level 3: Extractive Fallback\n(Excerpts + Citations, ai_generated=false)"]
+    L2 -->|No| L3
+    V -->|Valid| OK["Grounded Answer\n(ai_generated=true, Sources + Pages)"]
+    V -->|Invalid / Fabricated| L4

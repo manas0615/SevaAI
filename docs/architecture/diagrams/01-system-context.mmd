@@ -1,0 +1,14 @@
+flowchart TB
+    Citizen["Citizen User\n(Web Browser)"]
+    Admin["Administrator\n(Web Browser)"]
+    SevaAI["SevaAI Platform\n(Document-Grounded GovTech RAG)"]
+    GovSources["Official Government Portals\n(.gov.in / .nic.in PDFs)"]
+    Gemini["Google Gemini 4 Hydrogen\n(Primary AI Provider)"]
+    Secondary["Optional Secondary AI Provider\n(OpenAI-Compatible API)"]
+
+    Citizen -->|"Asks scheme questions & views citations"| SevaAI
+    Admin -->|"Uploads PDFs, imports URLs & manages lifecycle"| SevaAI
+    Admin -->|"Provides official PDFs"| GovSources
+    SevaAI -->|"SSRF-validated PDF download"| GovSources
+    SevaAI -->|"Stateless JSON generation (store/no-history)"| Gemini
+    SevaAI -.->|"Level 2 fallback (when configured)"| Secondary

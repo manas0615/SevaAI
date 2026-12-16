@@ -1,0 +1,8 @@
+flowchart LR
+    subgraph Reference["Reference Deployment Architecture (Configured, Not Yet Deployed or Runtime-Verified)"]
+        Users["Citizens & Admins"] -->|HTTPS| Vercel["Vercel Static Hosting\n(sevaai/frontend)"]
+        Vercel -->|"REST JSON + CORS"| Render["Render Docker Web Service\n(sevaai/backend)"]
+        Render -->|"alembic + SQLAlchemy"| PG["Render Managed PostgreSQL\n(sevaai-db)"]
+        Render -->|"PDFs + FAISS Index"| Disk["Render Persistent Disk\n(/var/data/sevaai)"]
+    end
+    Render -->|"HTTPS API"| Gemini["Google Gemini API\n(gemini-4-hydrogen)"]

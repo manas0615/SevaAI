@@ -1,0 +1,24 @@
+flowchart TB
+    Browser["Browser Frontend\n(HTML, CSS, Vanilla JS)"]
+    API["FastAPI Backend\n(/api/v1/*, /health, /health/ready)"]
+    Auth["Auth & RBAC\n(bcrypt, HS256 JWT, Rate Limiter)"]
+    Ingest["Ingestion & OCR\n(PyMuPDF, Tesseract OCR, SHA-256)"]
+    Embed["Embeddings\n(SentenceTransformers all-MiniLM-L6-v2)"]
+    FAISS["FAISS Vector Store\n(IndexFlatIP + metadata.json)"]
+    SQL["Relational Database\n(SQLite verified / PostgreSQL target)"]
+    PDFStore["PDF File Storage\n(Local disk / Render Persistent Disk)"]
+    Gemini["GeminiService\n(gemini-4-hydrogen)"]
+    Secondary["OpenAICompatibleProvider\n(Optional Secondary)"]
+
+    Browser -->|"HTTPS REST JSON + Bearer JWT"| API
+    API --> Auth
+    API --> Ingest
+    API --> Embed
+    Ingest --> PDFStore
+    Ingest --> SQL
+    Ingest --> Embed
+    Embed --> FAISS
+    API --> FAISS
+    API --> SQL
+    API --> Gemini
+    API -.-> Secondary
