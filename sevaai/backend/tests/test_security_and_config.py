@@ -49,3 +49,64 @@ def test_deployment_model_config_consistency():
     m_env = re.search(r"^GEMINI_MODEL=(\S+)$", env_ex_text, re.MULTILINE)
     assert m_env, "GEMINI_MODEL missing from .env.example"
     assert m_env.group(1) == settings_default
+
+
+def test_vercel_generate_config_local_and_production(tmp_path):
+    import os
+    import shutil
+    import subprocess
+
+    node_bin = shutil.which("node")
+    if not node_bin:
+        pytest.skip("Node.js not installed")
+
+    import pathlib
+
+    repo_root = pathlib.Path(__file__).resolve().parents[3]
+    src_script = repo_root / "sevaai" / "frontend" / "generate-config.mjs"
+    src_cfg = repo_root / "sevaai" / "frontend" / "config.js"
+    work_dir = tmp_path / "frontend"
+    work_dir.mkdir()
+    shutil.copy2(src_script, work_dir / "generate-config.mjs")
+    shutil.copy2(src_cfg, work_dir / "config.js")
+    original_cfg = (work_dir / "config.js").read_text(encoding="utf-8")
+
+    base_env = {k: v for k, v in os.environ.items() if k not in {"SEVAAI_API_BASE_URL", "VERCEL", "VERCEL_ENV", "NODE_ENV"}}
+
+    # 1. Local dev without SEVAAI_API_BASE_URL succeeds and preserves config.js
+    r_local = subprocess.run([node_bin, "generate-config.mjs"], cwd=work_dir, env=base_env, capture_output=True, text=True)
+    assert r_local.returncode == 0, r_local.stderr
+    assert (work_dir / "config.js").read_text(encoding="utf-8") == original_cfg
+
+    # 2. Vercel production build without SEVAAI_API_BASE_URL fails
+    r_missing = subprocess.run(
+        [node_bin, "generate-config.mjs"],
+        cwd=work_dir,
+        env={**base_env, "VERCEL": "1", "VERCEL_ENV": "production"},
+        capture_output=True,
+        text=True,
+    )
+    assert r_missing.returncode != 0
+
+    # 3. Production build with localhost or non-https fails
+    for bad_url in ["http://localhost:8000/api/v1", "http://example.onrender.com/api/v1", "not-a-url"]:
+        r_bad = subprocess.run(
+            [node_bin, "generate-config.mjs"],
+            cwd=work_dir,
+            env={**base_env, "VERCEL": "1", "VERCEL_ENV": "production", "SEVAAI_API_BASE_URL": bad_url},
+            capture_output=True,
+            text=True,
+        )
+        assert r_bad.returncode != 0, f"Expected failure for {bad_url}"
+
+    # 4. Production build with valid HTTPS URL generates config.js
+    r_ok = subprocess.run(
+        [node_bin, "generate-config.mjs"],
+        cwd=work_dir,
+        env={**base_env, "VERCEL": "1", "VERCEL_ENV": "production", "SEVAAI_API_BASE_URL": "https://sevaai-backend.onrender.com/api/v1/"},
+        capture_output=True,
+        text=True,
+    )
+    assert r_ok.returncode == 0, r_ok.stderr
+    generated = (work_dir / "config.js").read_text(encoding="utf-8")
+    assert "https://sevaai-backend.onrender.com/api/v1" in generated

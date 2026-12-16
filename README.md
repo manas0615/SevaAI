@@ -176,9 +176,16 @@ SevaAI implements a four-level fallback hierarchy in [`pipeline.py`](sevaai/back
 
 ## Limitations and Verification Status
 
-- **MVP Status:** SevaAI is an early-release MVP and is **not** currently deployed to production.
-- **Docker & PostgreSQL:** Deployment configs (`render.yaml`, `Dockerfile`, `vercel.json`) are present and offline PostgreSQL DDL (`alembic upgrade head --sql`) passed, but **live Docker container builds and live PostgreSQL server tests remain unverified** on the local host (Docker daemon and Postgres service unavailable).
-- **Live AI & Embeddings:** Live `gemini-4-hydrogen` basic text generation succeeded (`2673 ms`), while the live structured RAG probe encountered a transient `503 UNAVAILABLE` and exercised Level 3 extractive fallback; `gemini-4-neon` comparison was blocked by `429 RESOURCE_EXHAUSTED` quota exhaustion. Live `SentenceTransformer` (`torch`) execution is blocked on the Windows host by Application Control (`WinError 4551`).
+- **MVP Status:** SevaAI is an early-release MVP and has **no** live production deployment.
+- **GitHub-Hosted Linux CI Verification (commit `dee7600`):**
+  - **SevaAI CI (`pytest` + Alembic SQLite + `compileall`):** **PASS**
+  - **SevaAI Secret Scan (Gitleaks full history):** **PASS**
+  - **GitHub-hosted Docker verification (non-root `UID 10001`, CPU-only PyTorch, `/health`, `/health/ready`):** **PASS**
+  - **GitHub-hosted PostgreSQL verification (`postgres:16-alpine` + Alembic + `postgres_integration_smoke.py`):** **PASS**
+  - **CPU embedding smoke test (`all-MiniLM-L6-v2` 384-dim + FAISS reload inside Linux Docker):** **PASS**
+- **Not Yet Verified:**
+  - **Live Gemini RAG:** **NOT VERIFIED** (basic `gemini-4-hydrogen` text generation succeeded locally in 2673 ms, while structured RAG hit a transient `503` and exercised Level 3 fallback; `gemini-4-neon` was blocked by `429` quota).
+  - **Actual Render deployment & Render persistent disk permissions:** **NOT VERIFIED** (configured in `render.yaml`, not yet deployed).
 - **Multilingual & Device Testing:** Tesseract OCR (`eng` verified in tests) and language detection are implemented, but full Hindi/Marathi end-to-end QA is not yet verified. Browser tests ran in Playwright Chromium emulation (70/70 viewport checks, 0 overflow), which is not equivalent to physical Android or iOS Safari device testing.
 
 ---

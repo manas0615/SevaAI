@@ -23,7 +23,8 @@ jobs:
           DOCKER_TEST_SECRET: ci-docker-secret-key-at-least-32-characters # gitleaks:allow
         run: |
           mkdir -p /tmp/sevaai-data/pdfs /tmp/sevaai-data/faiss_index
-          chmod -R 777 /tmp/sevaai-data
+          sudo chown -R 10001:10001 /tmp/sevaai-data
+          chmod -R 755 /tmp/sevaai-data
           docker run -d --name sevaai-ci \
             -p 18000:8000 \
             -v /tmp/sevaai-data:/var/data/sevaai \
@@ -36,8 +37,10 @@ jobs:
             sevaai-backend:ci
 
           uid=$(docker exec sevaai-ci id -u)
-          echo "Container UID: $uid"
+          gid=$(docker exec sevaai-ci id -g)
+          echo "Container UID:GID = $uid:$gid"
           test "$uid" = "10001"
+          test "$gid" = "10001"
 
           for i in $(seq 1 20); do
             if curl -sf http://127.0.0.1:18000/health; then
@@ -47,7 +50,7 @@ jobs:
           done
           curl -sf http://127.0.0.1:18000/health
           curl -sf http://127.0.0.1:18000/health/ready
-          docker exec sevaai-ci sh -c "touch /var/data/sevaai/pdfs/.rw_test && rm /var/data/sevaai/pdfs/.rw_test"
+          docker exec sevaai-ci sh -c "touch /var/data/sevaai/pdfs/.rw_test && rm /var/data/sevaai/pdfs/.rw_test && touch /var/data/sevaai/faiss_index/.rw_test && rm /var/data/sevaai/faiss_index/.rw_test"
           docker cp sevaai/backend/tests/runtime_embedding_smoke.py sevaai-ci:/tmp/runtime_embedding_smoke.py
           docker exec -e PYTHONPATH=/app sevaai-ci python /tmp/runtime_embedding_smoke.py
           docker stop sevaai-ci
@@ -81,9 +84,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install dependencies
+      - name: Install dependencies (CPU-only PyTorch)
         run: |
           python -m pip install --upgrade pip
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
           python -m pip install -r requirements-dev.txt
 
       - name: Run Alembic & PostgreSQL integration smoke
