@@ -16,7 +16,10 @@ def test_health_and_readiness(test_env):
 
     r2 = client.get("/health/ready")
     assert r2.status_code == 200
-    assert r2.json()["status"] == "ready"
+    body = r2.json()
+    assert body["database"] == "ok"
+    assert body["vector_store"]["status"] == "ok"
+    assert body["status"] in {"ready", "degraded"}
 
 
 def test_register_case_insensitive_duplicate_and_login(test_env):

@@ -4,7 +4,8 @@ from pydantic import ValidationError
 from app.core.config import Settings
 
 
-def test_production_rejects_weak_secret_key():
+def test_production_rejects_weak_secret_key(monkeypatch):
+    monkeypatch.delenv("SECRET_KEY", raising=False)
     with pytest.raises(ValidationError):
         Settings(environment="production", secret_key="change-me", _env_file=None)
 
