@@ -30,10 +30,17 @@ async function apiFetch(path, options = {}) {
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
-  const response = await fetch(`${CONFIG.API_BASE_URL}${path}`, {
-    ...options,
-    headers,
-  });
+  let response;
+  try {
+    response = await fetch(`${CONFIG.API_BASE_URL}${path}`, {
+      ...options,
+      headers,
+    });
+  } catch (err) {
+    throw new Error(
+      `Unable to reach SevaAI API at ${CONFIG.API_BASE_URL}. Ensure the backend is running and CORS allows ${window.location.origin}.`
+    );
+  }
 
   let data = null;
   const contentType = response.headers.get("content-type") || "";
